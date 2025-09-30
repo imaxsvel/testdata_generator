@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Testdata Generator — Опции</title>
+    <style>
+        body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 16px; }
+        h1 { font-size: 18px; margin: 0 0 12px; }
+        form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; }
+        label { display: grid; gap: 4px; font-size: 12px; color: #444; }
+        input[type="text"] { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+        button { padding: 8px 12px; border: 1px solid #0b5; background: #0c6; color: white; border-radius: 6px; cursor: pointer; }
+        button.delete { background: #d33; border-color: #b22; }
+        ul { list-style: none; padding: 0; margin: 16px 0 0; }
+        li { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 8px; border: 1px solid #eee; border-radius: 6px; margin-bottom: 8px; cursor: move; }
+        .row-actions { display: flex; gap: 6px; }
+        .row-actions button { padding: 6px 8px; }
+        li.dragging { opacity: 0.6; }
+        .empty { color: #777; font-size: 12px; }
+    </style>
+    <script defer src="options.js"></script>
+  </head>
+  <body>
+    <h1>Сохраненные строки</h1>
+    <form id="snippet-form">
+      <label>
+        Название (опц.)
+        <input id="snippet-name" type="text" placeholder="например, Metamask — публ. ключ" />
+      </label>
+      <label>
+        Значение
+        <input id="snippet-value" type="text" placeholder="строка для вставки" required />
+      </label>
+      <button type="submit">Сохранить</button>
+    </form>
+
+    <ul id="snippet-list"></ul>
+    <div id="empty" class="empty" hidden>Пока нет сохраненных строк.</div>
+  </body>
+</html>
+
+
